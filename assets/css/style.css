@@ -1,0 +1,472 @@
+@font-face {
+  font-family: "arcadeClassic";
+  src: url("../fonts/ARCADECLASSIC.ttf");
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: arcadeClassic;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.5;
+  background-image: url("../images/a73190c5-1724-4fc7-988e-d141445646d5_spiaggiapreview.gif");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  cursor: url("../images/baba_img.png"), auto;
+}
+
+#game-canvas {
+  border: 10px solid rgb(103, 53, 28);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#box-title,
+.small-name,
+#message,
+.loader-text {
+  color: #f5f5dc;
+}
+
+#register-text {
+  color: black;
+  margin-top: 150px;
+  text-decoration-line: none;
+}
+
+#creator-text {
+  color: black;
+
+  text-decoration-line: none;
+}
+
+.page-title {
+  pointer-events: none;
+  text-shadow: 0 0 10px brown;
+  color: yellow;
+  font-size: 100px;
+  margin-bottom: 20px;
+}
+
+#box-title {
+  font-size: 50px;
+}
+
+#text-alert {
+  font-size: 15px;
+  color: red;
+  text-shadow: 0 0 10px brown;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(5px);
+  }
+}
+
+#user-input,
+#password-input {
+}
+
+#password-input {
+}
+
+.game-button,
+.menu-button,
+#retry-button,
+#logout-button {
+  text-shadow: 0 0 10px brown;
+  padding: 5px 20px;
+  background-color: transparent;
+  border: 4px solid white;
+  border-radius: 5vw;
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#submit-button {
+  text-shadow: 0 0 10px brown;
+  padding: 5px 20px;
+  background-color: transparent;
+  border: 4px solid darkcyan;
+  border-radius: 5vw;
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#login-container {
+  position: absolute;
+  top: 50vh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-button,
+.menu-button {
+  font-size: 16px;
+}
+
+.menu-button {
+  width: 450px;
+  font-size: 50px;
+  margin: 20px 0;
+  transition: background-color 0.2s ease-in-out;
+  background-color: transparent;
+}
+
+.menu-button:hover {
+  background-color: darkorange;
+}
+
+.backward-button {
+  position: absolute;
+  top: 15vh;
+  left: 20vw;
+  color: yellow;
+  border: 2px solid white;
+  background-color: transparent;
+  width: 125px;
+  font-size: 50px;
+  margin: 20px 0;
+  display: none;
+}
+
+.backward-button:hover {
+  background-color: orange;
+  text-decoration: underline;
+}
+
+#submit-button:hover,
+.big-name:hover {
+  font-size: larger;
+}
+
+.custom-input {
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  background-color: transparent;
+  border: 4px solid darkcyan;
+  border-radius: 0.2vw;
+  margin: 10px;
+  padding: 5px;
+  color: brown;
+  font-size: 16px;
+}
+
+.custom-input:focus {
+  outline: none;
+  border: 4px solid yellow;
+  border-radius: 0.2vw;
+  background-color: transparent;
+  color: white;
+  font-size: 16px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.custom-input::placeholder {
+  color: white;
+  text-shadow: 0 0 10px orange;
+}
+
+.wrapper {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  background-image: url("../images/background_loader.gif");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 999;
+  opacity: 1;
+  transition: background 0.5s ease-in-out;
+}
+
+.menu-wrapper {
+  position: absolute;
+  top: 50vh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.option-wrapper {
+  position: absolute;
+  top: 50vh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.small-name {
+  font-size: 35px;
+  animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+
+.show {
+  opacity: 1;
+}
+
+.loader-elements {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader-text {
+  font-size: 50px;
+  text-shadow: 0 0px 10px cyan;
+  color: white;
+}
+
+.loader-bar {
+  width: 400px;
+  height: 30px;
+  border: 2px solid white;
+  background-color: black;
+  border-radius: 5vw;
+  margin-top: 20px;
+}
+
+.loader-bar-progress {
+  width: 0%;
+  height: 100%;
+  background-color: yellow;
+  border-radius: 5vw;
+  animation: loader 1s linear forwards;
+}
+
+@keyframes loader {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* Styles du slider de contrôle du volume */
+#volume-slider {
+  width: 400px;
+  height: 10px;
+  margin: 20px 0;
+  background-color: greenyellow;
+  border: none;
+  appearance: none;
+}
+
+#volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  border: 2px solid white;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+#volume-slider::-webkit-slider-thumb:hover {
+  background-color: greenyellow;
+  border-color: green;
+  box-shadow: 0 0 5px darkgreen;
+}
+
+#volume-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  border: 2px solid white;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+#volume-slider::-moz-range-thumb:hover {
+  background-color: green;
+  border-color: green;
+  box-shadow: 0 0 5px green;
+}
+
+#volume-slider::-ms-thumb {
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  border: 2px solid white;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+#volume-slider::-ms-thumb:hover {
+  background-color: green;
+  border-color: green;
+  box-shadow: 0 0 5px green;
+}
+
+/* Styles supplémentaires pour les barres de progression */
+#volume-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 2px;
+  background-color: white;
+}
+
+#volume-slider::-moz-range-track {
+  width: 100%;
+  height: 2px;
+  background-color: white;
+}
+
+#volume-slider::-ms-track {
+  width: 100%;
+  height: 2px;
+  background-color: white;
+}
+
+/* Styles facultatifs pour personnaliser l'apparence du slider */
+#volume-slider::-webkit-slider-runnable-track {
+  background-color: black;
+}
+
+#volume-slider::-moz-range-progress {
+  background-color: black;
+}
+
+#volume-slider::-ms-fill-lower {
+  background-color: black;
+}
+
+#volume-slider::-ms-fill-upper {
+  background-color: black;
+}
+
+.keybinding-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.keybinding-wrapper-up {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+
+.keybinding-wrapper-down {
+  flex: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+
+.keybinding-button {
+  width: 100px;
+  height: 100px;
+  border: 4px solid white;
+  border-radius: 25%;
+  background-color: transparent;
+  color: white;
+  margin: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.keybinding-button:hover {
+  background-color: white;
+}
+
+.keybinding-text {
+  font-size: 30px;
+
+  color: yellow;
+}
+
+.keybinding-button:hover .keybinding-text {
+  color: green;
+}
+
+.refresh-button {
+  width: 75px;
+  height: 75px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background-color: green;
+  color: white;
+  margin: 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.refresh-button:hover {
+  background-color: white;
+  color: green;
+}
